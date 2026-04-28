@@ -1,0 +1,322 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Smart Library Pro — Dashboard</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+
+  <!-- LOADER -->
+  <div id="loader">
+    <div class="spinner"></div>
+    <span class="loader-text">Loading library…</span>
+  </div>
+
+  <!-- TOAST -->
+  <div id="toast" class="toast" role="alert"></div>
+
+  <!-- APP LAYOUT -->
+  <div class="app-layout">
+
+    <!-- SIDEBAR -->
+    <aside class="sidebar" id="sidebar">
+      <div class="sidebar-logo">
+        <div class="sidebar-logo-icon">📚</div>
+        <div class="sidebar-logo-text">
+          <h2>SmartLibrary</h2>
+          <span>Pro Edition</span>
+        </div>
+      </div>
+
+      <nav class="sidebar-nav" aria-label="Main navigation">
+        <div class="nav-section-label">Main Menu</div>
+
+        <a class="nav-link" data-section="overview" href="#" aria-label="Overview">
+          <svg class="nav-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8">
+            <rect x="3" y="3" width="7" height="7" rx="1"/><rect x="14" y="3" width="7" height="7" rx="1"/>
+            <rect x="3" y="14" width="7" height="7" rx="1"/><rect x="14" y="14" width="7" height="7" rx="1"/>
+          </svg>
+          Overview
+        </a>
+
+        <a class="nav-link" data-section="books" href="#" aria-label="Book Management">
+          <svg class="nav-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8">
+            <path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"/><path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"/>
+          </svg>
+          Books
+        </a>
+
+        <a class="nav-link" data-section="issue" href="#" aria-label="Issue & Return">
+          <svg class="nav-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8">
+            <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/>
+            <polyline points="14 2 14 8 20 8"/>
+            <line x1="16" y1="13" x2="8" y2="13"/><line x1="16" y1="17" x2="8" y2="17"/>
+            <polyline points="10 9 9 9 8 9"/>
+          </svg>
+          Issue / Return
+        </a>
+
+        <div class="nav-section-label" style="margin-top:1rem;">Account</div>
+
+        <a class="nav-link" href="#" onclick="logout(); return false;" aria-label="Logout">
+          <svg class="nav-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8">
+            <path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4"/>
+            <polyline points="16 17 21 12 16 7"/><line x1="21" y1="12" x2="9" y2="12"/>
+          </svg>
+          Log Out
+        </a>
+      </nav>
+
+      <div class="sidebar-footer">
+        <div class="sidebar-version">v1.0.0 · Smart Library Pro</div>
+      </div>
+    </aside>
+
+    <!-- MAIN CONTENT -->
+    <div class="main-content">
+
+      <!-- Top Bar -->
+      <header class="topbar">
+        <div class="topbar-left">
+          <button class="menu-toggle" id="menuToggle" aria-label="Toggle sidebar">
+            <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+              <line x1="3" y1="6" x2="21" y2="6"/><line x1="3" y1="12" x2="21" y2="12"/><line x1="3" y1="18" x2="21" y2="18"/>
+            </svg>
+          </button>
+          <span class="topbar-title" id="topbarTitle">Overview</span>
+        </div>
+        <div class="topbar-right">
+          <span class="topbar-badge">
+            <span id="demoBadge">🟢 Live</span>
+          </span>
+          <button class="btn-logout" id="logoutBtn">
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+              <path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4"/>
+              <polyline points="16 17 21 12 16 7"/><line x1="21" y1="12" x2="9" y2="12"/>
+            </svg>
+            Logout
+          </button>
+        </div>
+      </header>
+
+      <!-- Page Content -->
+      <main class="page-content">
+
+        <!-- OVERVIEW -->
+        <section class="section" id="section-overview">
+          <div class="page-header">
+            <h2>Library Overview</h2>
+            <p>Real-time statistics and activity for your library collection</p>
+          </div>
+
+          <div class="stats-grid">
+            <div class="stat-card">
+              <div class="stat-card-inner">
+                <div class="stat-icon stat-icon-blue">📚</div>
+                <div class="stat-value" id="statTotal">0</div>
+                <div class="stat-label">Total Books</div>
+              </div>
+              <div class="stat-glow stat-glow-blue"></div>
+            </div>
+            <div class="stat-card">
+              <div class="stat-card-inner">
+                <div class="stat-icon stat-icon-green">✅</div>
+                <div class="stat-value" id="statAvailable">0</div>
+                <div class="stat-label">Available</div>
+              </div>
+              <div class="stat-glow stat-glow-green"></div>
+            </div>
+            <div class="stat-card">
+              <div class="stat-card-inner">
+                <div class="stat-icon stat-icon-red">📤</div>
+                <div class="stat-value" id="statIssued">0</div>
+                <div class="stat-label">Issued</div>
+              </div>
+              <div class="stat-glow stat-glow-red"></div>
+            </div>
+          </div>
+
+          <div class="charts-grid">
+            <div class="chart-card">
+              <div class="chart-header">
+                <div>
+                  <div class="chart-title">Books by Author</div>
+                  <div class="chart-sub">Top authors in your collection</div>
+                </div>
+              </div>
+              <div class="chart-body">
+                <canvas id="barChart"></canvas>
+              </div>
+            </div>
+            <div class="chart-card">
+              <div class="chart-header">
+                <div>
+                  <div class="chart-title">Availability</div>
+                  <div class="chart-sub">Current book status breakdown</div>
+                </div>
+              </div>
+              <div class="chart-body">
+                <canvas id="pieChart"></canvas>
+              </div>
+            </div>
+          </div>
+
+          <!-- Recent Books Carousel -->
+          <div class="chart-card">
+            <div class="chart-header">
+              <div>
+                <div class="chart-title">Recent Books</div>
+                <div class="chart-sub">Newest additions to your collection</div>
+              </div>
+            </div>
+            <div class="chart-body">
+              <div class="carousel" id="recentBooksCarousel">
+                <div class="carousel-slides" id="recentSlides">
+                  <div class="carousel-slide active">
+                    <div style="padding:2rem;text-align:center;color:var(--text-muted);">Loading books…</div>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Activity Feed -->
+          <div class="activity-card">
+            <div class="activity-card-header">
+              <span class="chart-title">Recent Activity</span>
+              <span style="font-size:.75rem;color:var(--text-muted);">Live</span>
+            </div>
+            <div class="activity-feed" id="activityFeed">
+              <div class="activity-empty">No recent activity</div>
+            </div>
+          </div>
+        </section>
+
+        <!-- BOOKS -->
+        <section class="section" id="section-books">
+          <div class="page-header">
+            <h2>Book Management</h2>
+            <p>Add, search, and manage your library's book collection</p>
+          </div>
+
+          <!-- Add Book -->
+          <div class="add-book-card">
+            <div class="section-card-title">
+              <span>➕</span> Add New Book
+            </div>
+            <div class="add-book-form">
+              <div class="input-group">
+                <label class="input-label" for="newBookTitle">Book Title</label>
+                <input class="app-input" type="text" id="newBookTitle" placeholder="e.g. The Great Gatsby" />
+              </div>
+              <div class="input-group">
+                <label class="input-label" for="newBookAuthor">Author</label>
+                <input class="app-input" type="text" id="newBookAuthor" placeholder="e.g. F. Scott Fitzgerald" />
+              </div>
+              <button class="btn-add" id="addBookBtn">Add Book</button>
+            </div>
+          </div>
+
+          <!-- Filters -->
+          <div class="filter-bar">
+            <input class="app-input" type="search" id="searchInput" placeholder="🔍  Search books by title…" />
+            <select class="app-input" id="filterAuthor" style="min-width:160px;">
+              <option value="">All Authors</option>
+            </select>
+          </div>
+
+          <!-- Book Grid -->
+          <div class="book-grid" id="bookGrid">
+            <div class="empty-state">
+              <div class="empty-icon">📚</div>
+              <h3>Loading books…</h3>
+            </div>
+          </div>
+        </section>
+
+        <!-- ISSUE / RETURN -->
+        <section class="section" id="section-issue">
+          <div class="page-header">
+            <h2>Issue &amp; Return</h2>
+            <p>Manage book lending and track currently issued books</p>
+          </div>
+
+          <div class="issue-layout">
+            <!-- Issue form -->
+            <div class="issue-form-card">
+              <div class="section-card-title">
+                <span>📤</span> Issue a Book
+              </div>
+              <div class="issue-form-fields">
+                <div class="input-group">
+                  <label class="input-label" for="issueBookSelect">Select Book</label>
+                  <select class="app-input" id="issueBookSelect">
+                    <option value="">— Select a Book —</option>
+                  </select>
+                </div>
+                <div class="input-group">
+                  <label class="input-label" for="issueUserName">Borrower's Name</label>
+                  <input class="app-input" type="text" id="issueUserName" placeholder="Enter username" />
+                </div>
+              </div>
+              <button class="btn-add" id="issueBtn" style="width:100%;">Issue Book</button>
+            </div>
+
+            <!-- Issued books table -->
+            <div class="issued-list-card">
+              <div class="section-card-title" style="margin-bottom:1.25rem;">
+                <span>📋</span> Currently Issued Books
+              </div>
+              <div style="overflow-x:auto;">
+                <table class="issued-table data-table">
+                  <thead>
+                    <tr>
+                      <th>Book</th>
+                      <th>Borrower</th>
+                      <th>Issued On</th>
+                      <th>Due Date</th>
+                      <th>Status</th>
+                      <th>Action</th>
+                    </tr>
+                  </thead>
+                  <tbody id="issuedTableBody">
+                    <tr>
+                      <td colspan="6" class="empty-row">
+                        <span>No books currently issued</span>
+                      </td>
+                    </tr>
+                  </tbody>
+                </table>
+              </div>
+            </div>
+          </div>
+        </section>
+
+      </main>
+    </div>
+  </div>
+
+  <!-- ================================================================
+       SCRIPTS — ORDER MATTERS
+       ================================================================ -->
+
+<!-- ✅ Firebase v8 (CORRECT for your project) -->
+<script src="https://www.gstatic.com/firebasejs/8.10.1/firebase-app.js"></script>
+<script src="https://www.gstatic.com/firebasejs/8.10.1/firebase-firestore.js"></script>
+
+<!-- ✅ Chart.js -->
+<script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+
+<!-- ✅ App scripts -->
+<script src="js/firebase.js"></script>
+<script src="js/auth.js"></script>
+<script src="js/books.js"></script>
+<script src="js/issue.js"></script>
+<script src="js/app.js"></script>
+</body>
+</html>

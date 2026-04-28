@@ -1,0 +1,108 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Smart Library Pro — Login</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body class="login-page">
+
+  <!-- Decorative blobs -->
+  <div class="login-blob login-blob-1"></div>
+  <div class="login-blob login-blob-2"></div>
+
+  <!-- Login card -->
+  <div class="login-card">
+
+    <!-- Logo -->
+    <div class="login-logo">
+      <div class="login-logo-icon">📚</div>
+      <div class="login-logo-text">
+        <h1>Smart Library Pro</h1>
+        <p>Management System</p>
+      </div>
+    </div>
+
+    <h2 class="login-title">Welcome back</h2>
+    <p class="login-sub">Sign in to access your library dashboard</p>
+
+    <!-- Form -->
+    <form id="loginForm" autocomplete="off">
+      <div class="form-group">
+        <label class="form-label" for="username">Username</label>
+        <input
+          class="form-input"
+          type="text"
+          id="username"
+          placeholder="Enter username"
+          autocomplete="username"
+          required
+        />
+      </div>
+      <div class="form-group">
+        <label class="form-label" for="password">Password</label>
+        <input
+          class="form-input"
+          type="password"
+          id="password"
+          placeholder="Enter password"
+          autocomplete="current-password"
+          required
+        />
+      </div>
+
+      <button class="btn-primary" type="submit">
+        <span>Sign In →</span>
+      </button>
+
+      <div class="login-error" id="loginError">
+        ⚠ Invalid username or password. Please try again.
+      </div>
+    </form>
+
+    <!-- Demo credentials hint -->
+    <div class="demo-hint">
+      Demo credentials &nbsp;·&nbsp;
+      Username: <strong>admin</strong> &nbsp;/&nbsp;
+      Password: <strong>1234</strong>
+    </div>
+
+  </div>
+
+  <!-- Auth script (no Firebase needed on login page) -->
+  <script>
+    // Minimal auth without Firebase dependency
+    const SESSION_KEY = "slp_auth";
+
+    // Redirect if already logged in
+    if (sessionStorage.getItem(SESSION_KEY) === "1") {
+      window.location.href = "dashboard.html";
+    }
+
+    document.getElementById("loginForm").addEventListener("submit", function (e) {
+      e.preventDefault();
+      const user = document.getElementById("username").value.trim();
+      const pass = document.getElementById("password").value;
+      const err  = document.getElementById("loginError");
+
+      if (user === "admin" && pass === "1234") {
+        sessionStorage.setItem(SESSION_KEY, "1");
+        // Button animation
+        const btn = this.querySelector(".btn-primary");
+        btn.querySelector("span").textContent = "Redirecting…";
+        btn.disabled = true;
+        setTimeout(() => { window.location.href = "dashboard.html"; }, 400);
+      } else {
+        err.classList.add("show");
+        document.getElementById("password").value = "";
+        document.getElementById("password").focus();
+        setTimeout(() => err.classList.remove("show"), 4000);
+      }
+    });
+  </script>
+</body>
+</html>
